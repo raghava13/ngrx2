@@ -1,1 +1,20 @@
 <h1>Home</h1>
+
+<div>
+  <!-- Users List -->
+  <div *ngIf="usersLoading$ | async">Loading users...</div>
+  <div *ngIf="usersError$ | async as error" class="error">{{ error }}</div>
+  <ul *ngIf="users$ | async as users">
+    <li *ngFor="let user of users">{{ user.name }} - {{ user.email }}</li>
+  </ul>
+
+  <!-- Create User Form -->
+  <form (ngSubmit)="createUser()">
+    <input [(ngModel)]="newUser.name" placeholder="Name" name="name" />
+    <input [(ngModel)]="newUser.email" placeholder="Email" name="email" />
+    <button type="submit" [disabled]="createUserLoading$ | async">
+      <span *ngIf="createUserLoading$ | async">Creating...</span>
+      <span *ngIf="!(createUserLoading$ | async)">Create User</span>
+    </button>
+  </form>
+</div>
