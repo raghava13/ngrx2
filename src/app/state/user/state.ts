@@ -6,6 +6,13 @@ export interface UserState {
   createUser: LoadingState<User>;
   updateUser: LoadingState<User>;
   deleteUser: LoadingState<void>;
+  loadUserById: LoadingState<User>;
+  searchUsers: LoadingState<User[]>;
+
+  // Additional state properties
+  selectedUserId: number | null;
+  filter: string;
+  originalUsersBeforeOptimisticUpdate: User[] | null;
 }
 
 export const initialUserState: UserState = {
@@ -13,4 +20,11 @@ export const initialUserState: UserState = {
   createUser: { ...initialLoadingState },
   updateUser: { ...initialLoadingState },
   deleteUser: { ...initialLoadingState },
+  loadUserById: { ...initialLoadingState },
+  searchUsers: { ...initialLoadingState },
+
+  // Additional states
+  selectedUserId: null,
+  filter: '',
+  originalUsersBeforeOptimisticUpdate: null,
 };

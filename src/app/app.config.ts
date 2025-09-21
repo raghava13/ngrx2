@@ -11,14 +11,14 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { routes } from './app.routes';
 import { UserEffects } from './state/user/effects';
-import { userReducerSimplified } from './state/user/reducer';
+import { userReducer } from './state/user/reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     provideAnimationsAsync(),
-    provideStore({ user: userReducerSimplified }),
+    provideStore({ user: userReducer }),
     provideEffects(UserEffects),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
   ],
