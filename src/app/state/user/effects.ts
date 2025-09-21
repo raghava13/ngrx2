@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
@@ -7,10 +7,8 @@ import { UserActions } from './actions';
 
 @Injectable()
 export class UserEffects {
-  constructor(
-    private actions$: Actions,
-    private userService: UserService // Inject your service here
-  ) {}
+  private readonly actions$ = inject(Actions);
+  private readonly userService = inject(UserService);
 
   loadUsers$ = createEffect(() =>
     this.actions$.pipe(

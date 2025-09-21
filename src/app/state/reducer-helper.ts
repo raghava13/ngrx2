@@ -1,4 +1,4 @@
-import { createReducer } from '@ngrx/store';
+import { createReducer, on } from '@ngrx/store';
 
 export function createAsyncFeatureReducer<
   TState,
@@ -8,39 +8,45 @@ export function createAsyncFeatureReducer<
   actionsMap: TActions,
   stateKeyMap: Record<keyof TActions, keyof TState>
 ) {
-  const reducerBuilder = createReducer(initialState);
+  const actionReducers: any[] = [];
 
   Object.entries(actionsMap).forEach(([actionKey, actions]) => {
     const stateKey = stateKeyMap[actionKey as keyof TActions];
 
-    reducerBuilder.on(actions.request, (state: any) => ({
-      ...state,
-      [stateKey]: {
-        ...state[stateKey],
-        isLoading: true,
-        error: null,
-      },
-    }));
+    actionReducers.push(
+      on(actions.request, (state: any) => ({
+        ...state,
+        [stateKey]: {
+          ...state[stateKey],
+          isLoading: true,
+          error: null,
+        },
+      }))
+    );
 
-    reducerBuilder.on(actions.success, (state: any, { data }: any) => ({
-      ...state,
-      [stateKey]: {
-        ...state[stateKey],
-        data,
-        isLoading: false,
-        error: null,
-      },
-    }));
+    actionReducers.push(
+      on(actions.success, (state: any, { data }: any) => ({
+        ...state,
+        [stateKey]: {
+          ...state[stateKey],
+          data,
+          isLoading: false,
+          error: null,
+        },
+      }))
+    );
 
-    reducerBuilder.on(actions.failure, (state: any, { error }: any) => ({
-      ...state,
-      [stateKey]: {
-        ...state[stateKey],
-        isLoading: false,
-        error,
-      },
-    }));
+    actionReducers.push(
+      on(actions.failure, (state: any, { error }: any) => ({
+        ...state,
+        [stateKey]: {
+          ...state[stateKey],
+          isLoading: false,
+          error,
+        },
+      }))
+    );
   });
 
-  return reducerBuilder;
+  return createReducer(initialState, ...actionReducers);
 }
